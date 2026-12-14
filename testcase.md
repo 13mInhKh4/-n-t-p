@@ -8,8 +8,6 @@
 | Selenium POM (`com.demo.selenium`) | ≥ 8 | 8 | E2E UI + Screenshot + ExtentReport |
 | **Tổng cộng** | **≥ 28** | **30** | |
 
----
-
 ## 2. JUnit 5 Test Cases (`AuthService`, `ShowService`, `TicketPricingService`)
 | ID | Tên Test Case | Điều kiện / Input | Expected Result | Actual Result | Trạng thái |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -28,8 +26,6 @@
 | TC_JU_13 | Khuyến mãi `POPCORN20` có trần 150.000 | `price=1000000, qty=1, promo="POPCORN20"` | Giảm tối đa `150000` -> `850000` | Chờ chạy | Pending |
 | TC_JU_14 | Khuyến mãi `MEMBER10` có trần 80.000 | `price=1000000, qty=1, promo="MEMBER10"` | Kỳ vọng `920000` (Bug #1: trả `900000`) | Fail (Bug #1) | Fail |
 
----
-
 ## 3. TestNG Test Cases (`LoginServlet`, `RegisterServlet`, `LogoutServlet`, `ShowServlet`)
 | ID | Group | Tên Test Case | Điều kiện / Mock | Expected Result | Actual Result | Trạng thái |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -41,8 +37,6 @@
 | TC_NG_06 | `regression` | `RegisterServlet.doPost` lỗi validate | `confirmPassword` lệch | Giữ `username`, `email`, forward `register.jsp` | Chờ chạy | Pending |
 | TC_NG_07 | `smoke` | `LogoutServlet.doGet` có session | `session != null` | `session.invalidate()`, redirect `/login` | Chờ chạy | Pending |
 | TC_NG_08 | `regression` | `ShowServlet.doGet` chưa đăng nhập | `session == null` | Redirect `/login` | Chờ chạy | Pending |
-
----
 
 ## 4. Selenium POM Test Cases (`login.jsp`, `register.jsp`, `shows.jsp`)
 | ID | Tên Test Case | Các bước thực hiện | Expected Result | Actual Result | Trạng thái |
@@ -56,12 +50,3 @@
 | TC_SE_07 | Tìm kiếm suất chiếu | Nhập `MV-001` vào `#search-input` -> `#btn-search` | Lọc còn đúng `MV-001` (Bug #3: `name="q"` vs `keyword`) | Fail (Bug #3) | Fail |
 | TC_SE_08 | Xóa suất chiếu | Tạo `MV-<6 số>` rồi bấm `#btn-delete-{id}` | Xóa khỏi bảng, hiển thị `#success-msg` | Chờ chạy | Pending |
 ```[cite: 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
-
----
-
-## Việc cần làm tiếp theo của bạn
-
-* **Ngay bây giờ:** Lưu nội dung trên vào `testcase.md` (hoặc xác nhận để mình chuyển sang **Bước 2: JUnit 5**).
-* **Sau khi chốt từng bước:** Mình sẽ lần lượt đi qua **Bước 2 (JUnit 5)** → **Bước 3 (TestNG)** → **Bước 4 (Selenium POM + Report)** → **Bước 5 (GitHub Actions & `AI_EVIDENCE.md`)**.
-
-Bạn có muốn chuyển sang **Bước 2 (JUnit 5)** ngay không?
